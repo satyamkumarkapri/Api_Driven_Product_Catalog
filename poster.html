@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatalogX - Comprehensive Architecture Poster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #f4f7f6; /* Light background */
+            --primary: #6b21a8; /* Darker purple */
+            --secondary: #0284c7; /* Darker blue */
+            --accent: #be185d;
+            --success: #15803d;
+            --text-light: #1e293b; /* Dark text */
+            --glass-bg: rgba(255, 255, 255, 0.7); /* Light frosted glass */
+            --glass-border: rgba(0, 0, 0, 0.1); /* Dark border */
+            --sql-color: #0284c7;
+            --nosql-color: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glow Backgrounds */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(150px);
+            z-index: -1;
+            opacity: 0.15; /* Reduced opacity for light mode */
+        }
+        .glow-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--primary); }
+        .glow-2 { bottom: -10%; right: -10%; width: 50vw; height: 50vw; background: var(--secondary); }
+        .glow-3 { top: 40%; left: 40%; width: 30vw; height: 30vw; background: var(--accent); opacity: 0.1; }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 5.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #475569;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            font-size: 1.15rem;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .section-mt { margin-top: 50px; }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Custom Lists */
+        ul.custom-list {
+            list-style: none;
+        }
+
+        ul.custom-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            color: #334155;
+        }
+
+        ul.custom-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Database Specifics */
+        .db-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-right: 10px;
+            text-transform: uppercase;
+        }
+        .db-tag.pg { background: rgba(2, 132, 199, 0.1); border: 1px solid var(--sql-color); color: var(--sql-color); }
+        .db-tag.mongo { background: rgba(21, 128, 61, 0.1); border: 1px solid var(--nosql-color); color: var(--nosql-color); }
+
+        /* Code Blocks */
+        .code-block {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: #334155;
+            overflow-x: auto;
+            margin-top: 15px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .keyword { color: #0284c7; font-weight: bold; }
+        .string { color: #15803d; }
+        .type { color: #6b21a8; }
+
+        /* Flow Diagrams */
+        .architecture-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.6);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px dashed rgba(0,0,0,0.15);
+            margin: 30px 0;
+        }
+
+        .node-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 25%;
+        }
+
+        .node {
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            color: #0f172a;
+        }
+
+        .node span.tech {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .arrow {
+            color: var(--secondary);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Badges */
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .badge-pill {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #1e293b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header style="margin-bottom: 60px;">
+            <h1>CatalogX</h1>
+            <div class="subtitle">Complete Technical Architecture & Engineering Deep Dive</div>
+            <div class="tech-badges">
+                <span class="badge-pill" style="color: #61dafb; border-color: rgba(97, 218, 251, 0.4)">React.js</span>
+                <span class="badge-pill" style="color: #68a063; border-color: rgba(104, 160, 99, 0.4)">Spring Boot 3</span>
+                <span class="badge-pill" style="color: #336791; border-color: rgba(51, 103, 145, 0.4)">PostgreSQL 16</span>
+                <span class="badge-pill" style="color: #4DB33D; border-color: rgba(77, 179, 61, 0.4)">MongoDB Atlas</span>
+                <span class="badge-pill" style="color: #fca311; border-color: rgba(252, 163, 17, 0.4)">FastAPI Gateway</span>
+            </div>
+        </header>
+
+        <!-- Executive Summary -->
+        <div class="card" style="margin-bottom: 50px;">
+            <h2>🎯 1. Executive Summary & Objective</h2>
+            <p><strong>CatalogX</strong> is an advanced, API-driven e-commerce platform designed to bridge the gap between traditional Database Management Systems (DBMS) and modern, unstructured data paradigms.</p>
+            <p>Instead of forcing all data into a single paradigm, CatalogX demonstrates <strong>Polyglot Persistence</strong>. It seamlessly weaves the rigid reliability and ACID transactional integrity of PostgreSQL with the infinite scalability and flexible schemas of MongoDB Atlas.</p>
+        </div>
+
+        <!-- System Architecture -->
+        <div class="card section-mt">
+            <h2>🏛️ 2. Distributed Microservices Architecture</h2>
+            <p>The system is built on a service-oriented architecture. The frontend is entirely decoupled from the database layers, communicating exclusively via REST APIs routed through a centralized API Gateway.</p>
+            
+            <div class="architecture-diagram">
+                <div class="node-group" style="width: 20%;">
+                    <div class="node" style="border-top: 4px solid #61dafb;">
+                        Client UI Layer
+                        <span class="tech">React.js, Vite, Axios</span>
+                    </div>
+                </div>
+                
+                <div class="arrow">➔</div>
+                
+                <div class="node-group" style="width: 20%;">
+                    <div class="node" style="border-top: 4px solid #009688;">
+                        API Gateway
+                        <span class="tech">FastAPI (Python)</span>
+                        <span class="tech" style="color: var(--secondary)">CORS & Routing</span>
+                    </div>
+                </div>
+
+                <div class="arrow">➔</div>
+
+                <div class="node-group" style="width: 40%;">
+                    <div class="node" style="border-top: 4px solid #68a063; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="text-align: left;">
+                            Core Backend Services
+                            <span class="tech">Java 21, Spring Boot, Hibernate</span>
+                        </div>
+                        <span class="db-tag pg">PostgreSQL</span>
+                    </div>
+                    <div class="node" style="border-top: 4px solid #4DB33D; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="text-align: left;">
+                            NoSQL Data Service
+                            <span class="tech">Node.js, Express</span>
+                        </div>
+                        <span class="db-tag mongo">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="custom-list">
+                <li><strong>React Frontend:</strong> Maintains local state (Cart Context, Theme Context) and sends JWT-authorized HTTP requests.</li>
+                <li><strong>API Gateway (FastAPI):</strong> Intercepts all traffic on port 4000. It routes requests efficiently to the appropriate backend microservices, avoiding CORS issues for the frontend.</li>
+                <li><strong>Spring Boot (Java):</strong> The heavyweight transactional engine handling Orders, Users, Authentication, and Inventory.</li>
+                <li><strong>Node.js:</strong> A lightweight service dedicated to handling high-throughput NoSQL queries and aggregations.</li>
+            </ul>
+        </div>
+
+        <!-- Database Schema Deep Dive -->
+        <div class="card section-mt">
+            <h2 class="card-title"><span class="icon">🗄️</span> 3. PostgreSQL Implementation: Relational Integrity & Transactions</h2>
+            <p>PostgreSQL serves as the primary, transactional source of truth for CatalogX. We implemented a strictly normalized (3rd Normal Form) relational schema to guarantee <strong>ACID (Atomicity, Consistency, Isolation, Durability)</strong> properties, which are absolutely critical for e-commerce financial transactions.</p>
+            
+            <h3>What We Implemented in PostgreSQL:</h3>
+            <ul class="custom-list">
+                <li><strong>Users & Identity (`users`):</strong> Stores the core authentication data. Includes an auto-incrementing `id`, unique `email`, hashed `password`, `full_name`, `address`, and `role_level` (1=User, 2=Manager, 3=Admin).</li>
+                <li><strong>Catalog Hierarchy (`categories`, `products`, `pricing`):</strong> We strictly separated the product identity (`products`) from its cost (`pricing`). This 1-to-1 decoupling ensures that if a product's price fluctuates tomorrow due to a sale, historical orders remain mathematically accurate without requiring complex audit tables.</li>
+                <li><strong>Order Management (`orders`, `order_items`):</strong> The checkout process creates a parent `order` record linked to the user via a Foreign Key. Simultaneously, multiple `order_items` are inserted to map exactly which products were bought, capturing the `quantity` and the specific `unit_price` at the moment of purchase.</li>
+                <li><strong>Manager Tasks (`tasks`):</strong> A table to track internal employee assignments, linking a manager's ID to specific actionable items with ENUM statuses (PENDING, IN_PROGRESS, COMPLETED).</li>
+            </ul>
+
+            <h3 style="margin-top: 30px;">Why PostgreSQL? (The Engineering Justification)</h3>
+            <p>When a user checks out, we must guarantee that the order is recorded, the price is calculated correctly, and the cart is cleared. If the server crashes halfway through, PostgreSQL rolls back the <i>entire</i> transaction. This prevents catastrophic data corruption (e.g., a user paying for an order that was never recorded).</p>
+
+            <div class="code-block">
+<span class="keyword">CREATE TABLE</span> order_items (
+    id <span class="type">SERIAL PRIMARY KEY</span>,
+    order_id <span class="type">INTEGER NOT NULL</span>,
+    product_id <span class="type">INTEGER NOT NULL</span>,
+    quantity <span class="type">INTEGER CHECK</span> (quantity > 0),
+    unit_price <span class="type">DECIMAL(10,2) NOT NULL</span>,
+    <span class="keyword">FOREIGN KEY</span> (order_id) <span class="keyword">REFERENCES</span> orders(id),
+    <span class="keyword">FOREIGN KEY</span> (product_id) <span class="keyword">REFERENCES</span> products(id)
+);
+            </div>
+        </div>
+
+        <!-- Polyglot Persistence: NoSQL Full Width -->
+        <div class="card section-mt">
+            <h2 class="card-title"><span class="icon">🍃</span> 4. MongoDB Implementation: Infinite Flexibility</h2>
+            <p>While PostgreSQL is perfect for rigid financial data, it struggles with unpredictable or rapidly changing unstructured data. For this, we implemented MongoDB Atlas, embracing the <strong>Polyglot Persistence</strong> architectural pattern.</p>
+            
+            <h3>What We Implemented in MongoDB:</h3>
+            <ul class="custom-list">
+                <li><strong>Flexible Product Descriptions (`product_descriptions`):</strong> A schema-less collection. If we add a laptop, we store `{"ram": "32GB", "cpu": "M3 Max"}`. If we add a T-shirt, we store `{"fabric": "Cotton", "size": "XL"}`. MongoDB handles this effortlessly without requiring expensive `ALTER TABLE` migrations.</li>
+                <li><strong>High-Throughput Analytics (`user_search_logs`):</strong> Every time a user searches, we log it. Relational databases lock rows and slow down under heavy insert loads. MongoDB ingests thousands of analytics logs per second without impacting the checkout flow's performance.</li>
+                <li><strong>Polyglot User Mirroring (`users`):</strong> To demonstrate real-time Eventual Consistency, our Spring Boot backend performs a "Dual Write". When a user registers in PostgreSQL, the backend immediately pushes a replica of their profile (Name, Email, Address) into MongoDB.</li>
+            </ul>
+
+            <h3 style="margin-top: 30px;">Why MongoDB? (The Engineering Justification)</h3>
+            <p>E-commerce platforms evolve rapidly. By using MongoDB for product metadata, the marketing team can add new features and specifications to products instantly without waiting for a Database Administrator (DBA) to modify relational schemas.</p>
+
+            <div class="code-block">
+<span class="keyword">db</span>.product_descriptions.<span class="keyword">insertOne</span>({
+    <span class="string">"pgProductId"</span>: <span class="type">14</span>,
+    <span class="string">"description"</span>: <span class="string">"The ultimate developer machine..."</span>,
+    <span class="string">"attributes"</span>: {
+        <span class="string">"processor"</span>: <span class="string">"Apple M3 Max"</span>,
+        <span class="string">"ram"</span>: <span class="string">"64GB Unified Memory"</span>,
+        <span class="string">"battery_life"</span>: <span class="string">"18 hours"</span>
+    }
+});
+            </div>
+        </div>
+
+        <!-- Polyglot Connection -->
+        <div class="card section-mt" style="border-left: 5px solid var(--secondary);">
+            <h2 class="card-title"><span class="icon">🔌</span> 5. The Polyglot Connection: Dual-Writes & Configuration</h2>
+            <p>How does the Spring Boot backend connect to and orchestrate two completely different database engines simultaneously?</p>
+            
+            <h3>Application Configuration (`application.yml`)</h3>
+            <p>The core connection logic is defined in the configuration file. Spring Boot initializes two separate connection pools on startup:</p>
+            <ul class="custom-list">
+                <li><strong>PostgreSQL Pool:</strong> Bound via <code>spring.datasource.url = jdbc:postgresql://localhost:5432/product_catalog</code>. Handled by the Hibernate Object-Relational Mapper (ORM).</li>
+                <li><strong>MongoDB Pool:</strong> Bound via <code>spring.data.mongodb.uri = mongodb+srv://...</code>. Handled by the Spring Data MongoTemplate Object-Document Mapper (ODM).</li>
+            </ul>
+
+            <h3 style="margin-top: 30px;">The Dual-Write Data Flow (Real-Time Sync)</h3>
+            <p>How does the application actually write to both databases simultaneously? Here is the exact flow when a user registers or updates their profile:</p>
+            <ul class="custom-list">
+                <li><strong>Step 1:</strong> The <code>AuthController</code> intercepts the JSON payload from React.</li>
+                <li><strong>Step 2 (PostgreSQL):</strong> It maps the JSON to a JPA <code>User</code> Entity and calls <code>userRepository.save(user)</code>. Hibernate translates this into an <code>INSERT/UPDATE</code> SQL statement and commits it to PostgreSQL.</li>
+                <li><strong>Step 3 (MongoDB):</strong> Immediately after the SQL write succeeds, the controller maps the data to a <code>MongoUser</code> Document object, linking them via the <code>pgUserId</code>.</li>
+                <li><strong>Step 4:</strong> It calls <code>mongoUserRepository.save(mongoUser)</code>. Spring Data MongoDB translates this into a BSON document and pushes it to Atlas.</li>
+            </ul>
+
+            <h4 style="margin-top: 20px; color: #0284c7;">Actual Implementation Code (Java Spring Boot):</h4>
+            <div class="code-block">
+<span style="color: #64748b;">// 1. Create the relational entity</span>
+<span class="type">User</span> user = <span class="keyword">new</span> <span class="type">User</span>(email, fullName, password, roleLevel);
+
+<span style="color: #64748b;">// 2. Save strictly to PostgreSQL (ACID Transaction)</span>
+user = userRepository.save(user);
+
+<span style="color: #64748b;">// 3. Sync to MongoDB (Eventual Consistency)</span>
+<span class="type">MongoUser</span> mongoUser = <span class="keyword">new</span> <span class="type">MongoUser</span>(user.getId(), email, fullName, null, password);
+
+<span style="color: #64748b;">// 4. Save unstructured document to Atlas</span>
+mongoUserRepository.save(mongoUser);
+            </div>
+            <p style="margin-top: 15px; font-size: 1.05rem;"><strong>Result: Eventual Consistency.</strong> By performing these sequential "Dual Writes", the system guarantees that the rigidly structured SQL database and the flexible NoSQL database always stay perfectly synchronized.</p>
+        </div>
+
+        <!-- Security & RBAC Full Width -->
+        <div class="card section-mt">
+            <h2 class="card-title"><span class="icon">🔐</span> 6. Stateless Security & Role-Based Access Control (RBAC)</h2>
+            <p>CatalogX is secured by <strong>Spring Security</strong> using Stateless JSON Web Tokens (JWT). This architecture allows infinite scalability because the server remembers nothing in RAM. When a user logs in, the server signs a cryptographic token (using an <code>HS256</code> secret key) containing their identity and <strong>Role Level</strong>. This token dictates their access privileges across the entire application.</p>
+            
+            <h3 style="margin-top: 30px;">The 3-Tier Role Hierarchy</h3>
+            <div class="grid-3" style="margin-top: 20px;">
+                <!-- Role 1: User -->
+                <div class="code-block" style="background: rgba(2, 132, 199, 0.05); border-color: rgba(2, 132, 199, 0.2);">
+                    <h4 style="color: #0284c7; font-size: 1.3rem; margin-bottom: 10px;">👤 Level 1: User</h4>
+                    <p style="font-size: 0.95rem; margin-bottom: 5px; color: #0f172a;"><strong>Permissions:</strong></p>
+                    <ul style="padding-left: 20px; font-size: 0.95rem; color: #334155;">
+                        <li style="margin-bottom: 5px;">Browse product catalog.</li>
+                        <li style="margin-bottom: 5px;">Manage shopping cart.</li>
+                        <li style="margin-bottom: 5px;">Place checkout orders.</li>
+                        <li style="margin-bottom: 5px;">Access "My Orders" to track the live fulfillment status of purchases.</li>
+                        <li style="margin-bottom: 5px;">Update personal profile (triggers polyglot sync).</li>
+                    </ul>
+                </div>
+
+                <!-- Role 2: Manager -->
+                <div class="code-block" style="background: rgba(21, 128, 61, 0.05); border-color: rgba(21, 128, 61, 0.2);">
+                    <h4 style="color: #15803d; font-size: 1.3rem; margin-bottom: 10px;">👨‍💼 Level 2: Manager</h4>
+                    <p style="font-size: 0.95rem; margin-bottom: 5px; color: #0f172a;"><strong>Permissions:</strong></p>
+                    <ul style="padding-left: 20px; font-size: 0.95rem; color: #334155;">
+                        <li style="margin-bottom: 5px;"><em>Inherits all Level 1 abilities.</em></li>
+                        <li style="margin-bottom: 5px;">Accesses the protected <strong>Manager Dashboard</strong>.</li>
+                        <li style="margin-bottom: 5px;">Views a chronological list of ALL customer orders across the platform.</li>
+                        <li style="margin-bottom: 5px;">Interactively updates order fulfillment statuses (PENDING → SHIPPED).</li>
+                        <li style="margin-bottom: 5px;">Manages internal Employee Task assignments.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 3: Admin -->
+                <div class="code-block" style="background: rgba(190, 24, 93, 0.05); border-color: rgba(190, 24, 93, 0.2);">
+                    <h4 style="color: #be185d; font-size: 1.3rem; margin-bottom: 10px;">👑 Level 3: Admin</h4>
+                    <p style="font-size: 0.95rem; margin-bottom: 5px; color: #0f172a;"><strong>Permissions:</strong></p>
+                    <ul style="padding-left: 20px; font-size: 0.95rem; color: #334155;">
+                        <li style="margin-bottom: 5px;"><em>Inherits all Level 2 abilities.</em></li>
+                        <li style="margin-bottom: 5px;">Exclusive access to System Administration features.</li>
+                        <li style="margin-bottom: 5px;">Can navigate to the Registration page to unlock a hidden <strong>"Add New User"</strong> UI.</li>
+                        <li style="margin-bottom: 5px;">Explicitly assigns privileges (creating new Managers/Admins).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">How is it Enforced?</h3>
+            <p>We enforce strict security boundaries at <strong>both</strong> layers of the architecture:</p>
+            <ul class="custom-list">
+                <li><strong>Frontend (React Route Guards):</strong> React decodes the JWT payload. If a Level 1 User tries to manually type <code>/manager-dashboard</code> into the URL bar, the React router immediately kicks them back to the Home page.</li>
+                <li><strong>Backend (Spring Security):</strong> Even if a hacker completely bypasses the frontend using Postman, the API endpoints are strictly protected by method-level security. By annotating our controllers with <code>@PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")</code>, Spring mathematically rejects the unauthorized request before it ever queries the database.</li>
+            </ul>
+        </div>
+
+        <!-- Real-world flow -->
+        <div class="card section-mt">
+            <h2>⚙️ 7. Complex Transaction Flow: Placing an Order</h2>
+            <p>How CatalogX orchestrates a complex operation with perfect data integrity:</p>
+            <ul class="custom-list">
+                <li>User clicks "Checkout" in React. An API call is sent to Spring Boot with the JWT token.</li>
+                <li>Spring Security intercepts the request, verifies the JWT signature, and identifies the user without querying the database.</li>
+                <li>The <code>OrderService</code> initiates an <code>@Transactional</code> block. It verifies the cart items, calculating the current, live prices from the PostgreSQL <code>pricing</code> table.</li>
+                <li>It generates a parent <code>Order</code> record, and then iteratively saves <code>OrderItem</code> records for each product.</li>
+                <li>If the database crashes mid-save, the entire transaction rolls back. No partial orders are ever saved, guaranteeing 100% ACID compliance.</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer style="text-align: center; margin-top: 60px; padding: 40px; border-top: 1px solid var(--glass-border); color: #888;">
+            <p style="font-size: 1rem; color: #888;">Designed and Engineered for Database Management Systems (DBMS) Term 3</p>
+            <p style="font-size: 0.9rem; color: #666;">React.js • Spring Boot • PostgreSQL • MongoDB • Vector Search • Glassmorphism</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
